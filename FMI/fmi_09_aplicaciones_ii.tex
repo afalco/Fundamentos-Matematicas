@@ -42,7 +42,7 @@
 \newcommand{\mcm}{\operatorname{mcm}}
 
 \title[FdM I -- Clase 09]{Aplicaciones II}
-\subtitle{Inyectividad, sobreyectividad, composición e inversa}
+\subtitle{Composición, inversa y automorfismos}
 \author{Antonio Falcó Montesinos}
 \institute{Universidad CEU Cardenal Herrera}
 \date{Fundamentos de las Matemáticas I}
@@ -57,7 +57,7 @@
 \begin{itemize}
   \item Caracterizar inyectividad, sobreyectividad y biyectividad.
   \item Trabajar con composición de aplicaciones.
-  \item Entender cuándo existe una aplicación inversa.
+  \item Entender la inversa y los automorfismos de un conjunto.
 \end{itemize}
 \end{frame}
 
@@ -151,19 +151,123 @@
 \end{block}
 \end{frame}
 
+\section{Endomorfismos y automorfismos}
+
+\begin{frame}{Endomorfismos y automorfismos}
+\begin{block}{Tres situaciones}
+\begin{itemize}
+  \item Una aplicación general tiene la forma \(f:A\to B\).
+  \item Si \(f:A\to A\), se llama \alert{endomorfismo} de \(A\).
+  \item Si además \(f\) es biyectiva, se llama \alert{automorfismo} de \(A\).
+\end{itemize}
+\end{block}
+\[
+\operatorname{Aut}(A)\subseteq\operatorname{End}(A).
+\]
+\end{frame}
+
+\begin{frame}{El conjunto \(\operatorname{End}(A)\)}
+\begin{block}{Todos los endomorfismos}
+\[
+\operatorname{End}(A)=\{f\mid f:A\to A\}.
+\]
+Si \(f,g\in\operatorname{End}(A)\), entonces
+\[
+g\circ f:A\to A.
+\]
+Por tanto, la composición es una operación interna en \(\operatorname{End}(A)\).
+\end{block}
+\end{frame}
+
+\begin{frame}{Asociatividad e identidad}
+\begin{block}{Propiedades heredadas de la composición}
+Para \(f,g,h\in\operatorname{End}(A)\),
+\[
+h\circ(g\circ f)=(h\circ g)\circ f.
+\]
+Además, \(\operatorname{id}_A\in\operatorname{End}(A)\) y
+\[
+f\circ\operatorname{id}_A=f
+=\operatorname{id}_A\circ f.
+\]
+\end{block}
+No todo endomorfismo tiene inversa.
+\end{frame}
+
+\begin{frame}{El conjunto \(\operatorname{Aut}(A)\)}
+\begin{block}{Los endomorfismos invertibles}
+\[
+\operatorname{Aut}(A)
+=\{f\in\operatorname{End}(A)\mid f\text{ es biyectiva}\}.
+\]
+\begin{itemize}
+  \item La composición de automorfismos es un automorfismo.
+  \item La identidad es un automorfismo.
+  \item Si \(f\) es un automorfismo, \(f^{-1}\) también lo es.
+\end{itemize}
+\end{block}
+Con la composición, \(\operatorname{Aut}(A)\) es un grupo.
+\end{frame}
+
+\begin{frame}{Conjuntos finitos y permutaciones}
+\begin{block}{Un conjunto con \(n\) elementos}
+Elegida una numeración \(\ell:A\to\{1,\ldots,n\}\), cada automorfismo \(f\) produce la permutación
+\[
+\ell\circ f\circ\ell^{-1}\in S_n.
+\]
+Por tanto,
+\[
+\operatorname{Aut}(A)\cong S_n,
+\qquad
+|\operatorname{Aut}(A)|=n!.
+\]
+\end{block}
+La identificación concreta depende de la numeración elegida.
+\end{frame}
+
+\begin{frame}{Los automorfismos de \(\{1,2,3\}\)}
+\begin{block}{Las seis permutaciones}
+\[
+\operatorname{Aut}(\{1,2,3\})
+=\{\operatorname{id},(12),(13),(23),(123),(132)\}.
+\]
+\begin{itemize}
+  \item \((12)\) intercambia \(1\) y \(2\) y deja fijo \(3\).
+  \item \((123)\) envía \(1\mapsto2\), \(2\mapsto3\) y \(3\mapsto1\).
+  \item Cada permutación tiene otra permutación como inversa.
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{El orden de la composición}
+Sean \(\sigma=(12)\) y \(\tau=(23)\). Entonces
+\[
+\sigma\circ\tau=(123),
+\qquad
+\tau\circ\sigma=(132).
+\]
+\begin{alertblock}{Conclusión}
+La composición de automorfismos no es conmutativa en general.
+\end{alertblock}
+\begin{block}{Actividad}
+Escribe los seis automorfismos de \(\{a,b,c\}\) y determina el inverso de cada uno.
+\end{block}
+\end{frame}
+
 \begin{frame}{Cierre}
 \begin{itemize}
   \item Inyectiva: no identifica elementos distintos.
   \item Sobreyectiva: alcanza todo el codominio.
-  \item Biyectiva: permite invertir la asignación.
+  \item Los automorfismos de \(A\) son las biyecciones \(A\to A\).
+  \item La composición convierte \(\operatorname{Aut}(A)\) en un grupo.
 \end{itemize}
 \end{frame}
 
 \begin{frame}{Trabajo recomendado}
 \begin{itemize}
   \item Releer las secciones correspondientes del manual.
-  \item Identificar definiciones, símbolos nuevos y enunciados principales.
-  \item Preparar dudas y ejemplos para el seminario asociado.
+  \item Calcular composiciones e inversas en \(S_3\).
+  \item Explicar por qué \(\operatorname{End}(A)\) no es un grupo en general.
 \end{itemize}
 \end{frame}
 

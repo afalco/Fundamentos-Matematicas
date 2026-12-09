@@ -214,6 +214,13 @@ Un \emph{monoide} es un triple \((A,*,e)\), donde \(A\) es un conjunto, \(*:A\ti
 
 A veces se escribe simplemente \((A,*)\) para denotar un monoide, dejando implícito el elemento neutro cuando no hay riesgo de confusión.
 
+En ecuaciones en derivadas parciales, un semigrupo de evolución
+\((T(t))_{t\geq 0}\) satisface \(T(t+s)=T(t)\circ T(s)\) y
+\(T(0)=\operatorname{id}\). El tiempo cero deja intacto el dato inicial.
+Por tanto, los operadores de la familia forman un monoide respecto de la
+composición. La expresión «semigrupo de evolución» es la denominación
+habitual en ese contexto.
+
 \begin{ejemplo}
 El par \((\mathbb{Z},+)\) es un monoide. El elemento neutro es \(0\).
 \end{ejemplo}
@@ -247,6 +254,15 @@ Un \emph{grupo} es una terna \((G,*,e)\), donde \(G\) es un conjunto, \(*:G\time
   \]
 \end{enumerate}
 \end{definicion}
+
+\begin{ejemplo}[Grupo de automorfismos]
+Sea \(X\) un conjunto. En el capítulo anterior vimos que el conjunto \(\operatorname{End}(X)\) de todas las aplicaciones \(X\to X\), con la composición, es un monoide. Sus elementos invertibles son exactamente las aplicaciones biyectivas \(X\to X\). Por tanto,
+\[
+\operatorname{Aut}(X)
+=\{f:X\to X\mid f\text{ es biyectiva}\}
+\]
+es un grupo con la composición. El elemento neutro es \(\operatorname{id}_X\) y el inverso de cada \(f\in\operatorname{Aut}(X)\) es su aplicación inversa \(f^{-1}\).
+\end{ejemplo}
 
 \begin{definicion}[Grupo abeliano]
 Un grupo \((G,*,e)\) se llama \emph{abeliano} o \emph{conmutativo} si, además, para cualesquiera \(a,b\in G\), se cumple

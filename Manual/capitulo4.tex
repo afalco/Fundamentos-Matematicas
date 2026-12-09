@@ -295,6 +295,114 @@ Como \(f\) es sobreyectiva, para todo \(b\in B\) existe al menos un \(a\in A\) t
 La notación \(f^{-1}(C)\), para la imagen recíproca de un subconjunto \(C\subset B\), puede utilizarse aunque \(f\) no sea biyectiva. En cambio, la notación \(f^{-1}:B\to A\), como aplicación inversa, solo tiene sentido cuando \(f\) es biyectiva.
 \end{advertencia}
 
+\section{Endomorfismos y automorfismos}
+
+Cuando el dominio y el codominio coinciden, la composición puede estudiarse como una operación entre aplicaciones de un mismo conjunto. Esta situación proporciona un primer ejemplo de estructura algebraica.
+
+\begin{definicion}[Endomorfismo]
+Sea \(A\) un conjunto. Un \emph{endomorfismo} de \(A\) es una aplicación
+\[
+f:A\to A.
+\]
+El conjunto de todos los endomorfismos de \(A\) se denota por
+\[
+\operatorname{End}(A)=\{f\mid f:A\to A\}.
+\]
+\end{definicion}
+
+Si \(f,g\in\operatorname{End}(A)\), entonces la composición \(g\circ f\) también pertenece a \(\operatorname{End}(A)\). Por tanto, la composición define una operación interna
+\[
+\circ:\operatorname{End}(A)\times\operatorname{End}(A)
+\longrightarrow\operatorname{End}(A),
+\qquad
+(g,f)\longmapsto g\circ f.
+\]
+
+\begin{proposicion}
+La composición en \(\operatorname{End}(A)\) es asociativa y tiene como elemento neutro la aplicación identidad \(\operatorname{id}_A\).
+\end{proposicion}
+
+\begin{proof}
+Para cualesquiera \(f,g,h\in\operatorname{End}(A)\) y todo \(a\in A\),
+\[
+\bigl(h\circ(g\circ f)\bigr)(a)
+=h(g(f(a)))
+=\bigl((h\circ g)\circ f\bigr)(a).
+\]
+Por tanto, \(h\circ(g\circ f)=(h\circ g)\circ f\). Además,
+\[
+f\circ\operatorname{id}_A=f
+\qquad\text{y}\qquad
+\operatorname{id}_A\circ f=f.
+\]
+\end{proof}
+
+No todos los endomorfismos pueden deshacerse. Los que sí admiten una aplicación inversa reciben un nombre especial.
+
+\begin{definicion}[Automorfismo]
+Sea \(A\) un conjunto. Un \emph{automorfismo} de \(A\) es un endomorfismo biyectivo de \(A\). El conjunto de todos los automorfismos de \(A\) se denota por
+\[
+\operatorname{Aut}(A)
+=\{f\in\operatorname{End}(A)\mid f\text{ es biyectiva}\}.
+\]
+\end{definicion}
+
+Un automorfismo de \(A\) es precisamente un isomorfismo de conjuntos cuyo dominio y codominio son ambos \(A\).
+
+\begin{proposicion}
+Sea \(A\) un conjunto. Se cumplen las siguientes propiedades:
+\begin{enumerate}
+  \item si \(f,g\in\operatorname{Aut}(A)\), entonces \(g\circ f\in\operatorname{Aut}(A)\);
+  \item \(\operatorname{id}_A\in\operatorname{Aut}(A)\);
+  \item si \(f\in\operatorname{Aut}(A)\), entonces \(f^{-1}\in\operatorname{Aut}(A)\).
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+La composición de dos aplicaciones biyectivas es biyectiva, por lo que se cumple la primera propiedad. La identidad es biyectiva, lo que prueba la segunda. Finalmente, la inversa de una aplicación biyectiva también es biyectiva y tiene dominio y codominio iguales a \(A\).
+\end{proof}
+
+\Needspace{5\baselineskip}
+Junto con la asociatividad de la composición, estas propiedades muestran que los automorfismos poseen una estructura algebraica especialmente rica. En el capítulo siguiente diremos que \((\operatorname{Aut}(A),\circ)\) es un \emph{grupo}.
+
+\subsection{Automorfismos de un conjunto finito}
+
+Supongamos que \(A\) tiene \(n\) elementos. Una numeración de sus elementos es una aplicación biyectiva
+\[
+\ell:A\to\{1,\ldots,n\}.
+\]
+Cada automorfismo \(f\in\operatorname{Aut}(A)\) determina entonces la permutación
+\[
+\ell\circ f\circ\ell^{-1}:\{1,\ldots,n\}\to\{1,\ldots,n\}.
+\]
+Recíprocamente, cada permutación de \(\{1,\ldots,n\}\) determina un automorfismo de \(A\). Por ello, una vez elegida la numeración \(\ell\), podemos identificar \(\operatorname{Aut}(A)\) con el conjunto \(S_n\) de las permutaciones de \(n\) elementos. En particular,
+\[
+|\operatorname{Aut}(A)|=n!.
+\]
+
+La identificación con \(S_n\) depende de la numeración elegida. Sin embargo, la estructura de \(\operatorname{Aut}(A)\) no depende de cómo nombremos los elementos de \(A\).
+
+\begin{ejemplo}[Los automorfismos de un conjunto de tres elementos]
+Sea \(A=\{1,2,3\}\). Sus seis automorfismos son las seis permutaciones
+\[
+\operatorname{id}_A,\qquad
+(12),\qquad (13),\qquad (23),\qquad (123),\qquad (132).
+\]
+Por ejemplo, \((12)\) intercambia \(1\) y \(2\) y deja fijo \(3\), mientras que \((123)\) envía \(1\) en \(2\), \(2\) en \(3\) y \(3\) en \(1\).
+
+Si \(\sigma=(12)\) y \(\tau=(23)\), entonces
+\[
+\sigma\circ\tau=(123),
+\qquad
+\tau\circ\sigma=(132).
+\]
+Por tanto, la composición de automorfismos no es conmutativa en general.
+\end{ejemplo}
+
+\begin{advertencia}
+Para dos conjuntos distintos \(A\) y \(B\), el conjunto de isomorfismos \(A\to B\) no tiene en general una composición interna: dos aplicaciones \(A\to B\) no pueden componerse entre sí salvo que sus dominios y codominios sean compatibles. Al fijar un mismo conjunto \(A\), esta dificultad desaparece en \(\operatorname{Aut}(A)\).
+\end{advertencia}
+
 \section{Relaciones binarias}
 
 Una relación binaria es una forma de comparar o relacionar pares de elementos de un mismo conjunto o de dos conjuntos. En este curso nos centraremos sobre todo en relaciones binarias sobre un conjunto.

@@ -1,0 +1,573 @@
+% !TEX program = lualatex
+% Hoja de ejercicios: FMI 08 y FMI 09, aplicaciones
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2.35cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{hyperref}
+
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+
+\definecolor{FdMBlue}{RGB}{20,55,100}
+\definecolor{FdMLightBlue}{RGB}{235,241,248}
+\definecolor{FdMGray}{RGB}{90,96,104}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=FdMBlue,
+  urlcolor=FdMBlue,
+  pdftitle={Ejercicios: aplicaciones I y II},
+  pdfauthor={Fundamentos de las Matemáticas I}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Fundamentos de las Matemáticas I}
+\rhead{Aplicaciones I y II}
+\cfoot{\thepage\ de \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlist[enumerate]{leftmargin=2.4em,itemsep=0.35em,topsep=0.4em}
+\setlist[itemize]{leftmargin=2em,itemsep=0.2em,topsep=0.3em}
+
+\newcounter{ejercicio}
+\newenvironment{ejercicio}[1][]{%
+  \refstepcounter{ejercicio}%
+  \par\medskip\noindent
+  {\color{FdMBlue}\sffamily\bfseries Ejercicio \theejercicio%
+  \if\relax\detokenize{#1}\relax\else\ --- #1\fi.}\quad
+}{\par\medskip}
+
+\newcommand{\respuesta}[1]{%
+  \par\vspace{#1}\noindent
+  \textcolor{FdMGray!45}{\rule{\linewidth}{0.3pt}}\par
+}
+
+\newcommand{\cajarecordatorio}[1]{%
+  \begin{center}
+    \colorbox{FdMLightBlue}{%
+      \begin{minipage}{0.91\linewidth}
+        \small #1
+      \end{minipage}}
+  \end{center}
+}
+
+\begin{document}
+
+\begin{center}
+  {\color{FdMBlue}\sffamily\bfseries\LARGE Hoja de ejercicios}\par
+  \vspace{0.2em}
+  {\sffamily\large FMI 08 y FMI 09: aplicaciones I y II}\par
+  \vspace{0.7em}
+  \rule{\linewidth}{0.6pt}
+\end{center}
+
+\noindent
+\begin{tabularx}{\linewidth}{@{}lX@{\hspace{1.5em}}lX@{}}
+  \textbf{Nombre y apellidos:} & \hrulefill &
+  \textbf{Fecha:} & \hrulefill
+\end{tabularx}
+
+\vspace{0.8em}
+\noindent
+En los ejercicios de demostración deben declararse las variables y las
+hipótesis. Una aplicación queda determinada por su regla, su dominio y su
+codominio; estos datos deben indicarse siempre que sean relevantes.
+
+\cajarecordatorio{
+  \textbf{Notación básica.}
+  Para \(f:A\to B\), \(A\) es el dominio y \(B\) el codominio.
+  Si \(S\subseteq A\) y \(T\subseteq B\), se escribe
+  \(f(S)=\{f(s):s\in S\}\) y
+  \(f^{-1}(T)=\{a\in A:f(a)\in T\}\).
+  La notación de imagen recíproca no presupone que exista una aplicación
+  inversa.
+}
+
+\section*{A. Correspondencias y aplicaciones}
+
+\begin{ejercicio}[¿Define una aplicación?]
+Sean \(A=\{1,2,3\}\) y \(B=\{a,b,c\}\). Para cada subconjunto
+\(\Gamma\subseteq A\times B\), decide si es el grafo de una aplicación
+\(A\to B\). Si no lo es, explica si falla la existencia o la unicidad de la
+imagen.
+\begin{enumerate}[label=\alph*)]
+  \item \(\Gamma_1=\{(1,a),(2,b),(3,c)\}\).
+  \item \(\Gamma_2=\{(1,a),(1,b),(2,c),(3,a)\}\).
+  \item \(\Gamma_3=\{(1,a),(2,a)\}\).
+  \item \(\Gamma_4=\{(1,c),(2,c),(3,c)\}\).
+\end{enumerate}
+\respuesta{4.3cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Completar un grafo]
+Con los mismos conjuntos \(A\) y \(B\), considera
+\[
+  \Gamma=\{(1,a),(2,b),(2,c)\}.
+\]
+\begin{enumerate}[label=\alph*)]
+  \item Elimina el menor número posible de pares y añade los necesarios para
+        obtener el grafo de una aplicación \(A\to B\).
+  \item ¿La respuesta es única? Describe todas las posibilidades.
+\end{enumerate}
+\respuesta{4.2cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Reglas bien definidas]
+Decide si cada regla define una aplicación con los datos indicados. Si no,
+explica el problema y propón una corrección del dominio o del codominio.
+\begin{enumerate}[label=\alph*)]
+  \item \(f:\mathbb R\to\mathbb R\), \(f(x)=1/x\).
+  \item \(g:\mathbb R\to\mathbb R\), \(g(x)=\sqrt{x}\).
+  \item \(h:\mathbb Z\to\mathbb Z\), \(h(n)=n/2\).
+  \item \(p:\mathbb R\to[0,\infty)\), \(p(x)=x^2\).
+  \item \(q:\mathbb R\to\mathbb R\), \(q(x)=|x|\).
+\end{enumerate}
+\respuesta{6.0cm}
+\end{ejercicio}
+
+\begin{ejercicio}[La fórmula no basta]
+Considera la regla \(x\mapsto x^2\) en las aplicaciones
+\[
+ f:\mathbb R\to\mathbb R,\qquad
+ g:\mathbb R\to[0,\infty),\qquad
+ h:[0,\infty)\to[0,\infty).
+\]
+Determina la imagen de cada aplicación y explica qué propiedades pueden cambiar
+aunque la fórmula sea la misma.
+\respuesta{5.2cm}
+\end{ejercicio}
+
+\newpage
+\section*{B. Dominio, codominio, imagen e imagen recíproca}
+
+\begin{ejercicio}[Aplicación finita]
+Sea \(f:\{1,2,3,4,5\}\to\{a,b,c,d\}\) definida por
+\[
+ f(1)=a,\quad f(2)=b,\quad f(3)=b,\quad f(4)=d,\quad f(5)=b.
+\]
+\begin{enumerate}[label=\alph*)]
+  \item Indica el dominio, el codominio y \(\operatorname{Im}(f)\).
+  \item Calcula \(f(\{1,3,5\})\) y \(f(\{2,3,4\})\).
+  \item Calcula \(f^{-1}(\{a,b\})\), \(f^{-1}(\{c\})\) y
+        \(f^{-1}(\varnothing)\).
+  \item Determina \(f^{-1}(\operatorname{Im}(f))\).
+\end{enumerate}
+\respuesta{6.2cm}
+\end{ejercicio}
+
+\begin{ejercicio}[La función cuadrado en los enteros]
+Sea \(f:\mathbb Z\to\mathbb Z\), \(f(n)=n^2\).
+\begin{enumerate}[label=\alph*)]
+  \item Describe \(\operatorname{Im}(f)\).
+  \item Calcula \(f(\{-3,-2,-1,0,1,2\})\).
+  \item Calcula \(f^{-1}(\{0,1,4,9\})\), \(f^{-1}(\{-1,0,1\})\) y
+        \(f^{-1}(\{2\})\).
+\end{enumerate}
+\respuesta{5.3cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Imágenes de intervalos]
+Sea \(f:\mathbb R\to\mathbb R\), \(f(x)=2x-3\). Calcula:
+\begin{enumerate}[label=\alph*)]
+  \item \(f([0,4])\), \(f((-2,1))\) y \(f([1,\infty))\).
+  \item \(f^{-1}([1,5])\), \(f^{-1}((-\infty,-3])\) y
+        \(f^{-1}(\{7\})\).
+\end{enumerate}
+\respuesta{7.2cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Valor absoluto]
+Sea \(g:\mathbb R\to[0,\infty)\), \(g(x)=|x|\).
+\begin{enumerate}[label=\alph*)]
+  \item Calcula \(g([-3,1])\), \(g((2,5))\) y \(g(\mathbb R)\).
+  \item Calcula \(g^{-1}([1,3])\), \(g^{-1}(\{0\})\) y
+        \(g^{-1}((4,\infty))\).
+  \item Explica por qué \(g^{-1}(\{2\})\) no representa aquí el valor de una
+        aplicación inversa.
+\end{enumerate}
+\respuesta{6.2cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Imagen directa e imagen recíproca]
+Sea \(f:A\to B\), y sean \(S\subseteq A\) y \(T\subseteq B\).
+\begin{enumerate}[label=\alph*)]
+  \item Demuestra que \(S\subseteq f^{-1}(f(S))\).
+  \item Da un ejemplo en el que la inclusión sea estricta.
+  \item Demuestra que \(f(f^{-1}(T))\subseteq T\).
+  \item Da un ejemplo en el que la última inclusión sea estricta.
+\end{enumerate}
+\respuesta{8.0cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Operaciones e imagen recíproca]
+Sea \(f:A\to B\), y sean \(C,D\subseteq B\). Demuestra:
+\[
+ f^{-1}(C\cup D)=f^{-1}(C)\cup f^{-1}(D),
+\]
+\[
+ f^{-1}(C\cap D)=f^{-1}(C)\cap f^{-1}(D),
+\qquad
+ f^{-1}(B\setminus C)=A\setminus f^{-1}(C).
+\]
+\respuesta{8.0cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Operaciones e imagen directa]
+Sea \(f:A\to B\), y sean \(S,T\subseteq A\).
+\begin{enumerate}[label=\alph*)]
+  \item Demuestra que \(f(S\cup T)=f(S)\cup f(T)\).
+  \item Demuestra que \(f(S\cap T)\subseteq f(S)\cap f(T)\).
+  \item Construye un ejemplo en el que la inclusión del apartado anterior sea
+        estricta.
+  \item ¿Qué hipótesis sobre \(f\) garantiza la igualdad para todo \(S,T\)?
+\end{enumerate}
+\respuesta{8.2cm}
+\end{ejercicio}
+
+\section*{C. Inyectividad, sobreyectividad y biyectividad}
+
+\begin{ejercicio}[Clasificar aplicaciones finitas]
+Para cada aplicación, determina si es inyectiva, sobreyectiva o biyectiva.
+\begin{enumerate}[label=\alph*)]
+  \item \(f:\{1,2,3\}\to\{a,b,c,d\}\),
+        \(f(1)=a,f(2)=b,f(3)=c\).
+  \item \(g:\{1,2,3,4\}\to\{a,b,c\}\),
+        \(g(1)=a,g(2)=b,g(3)=c,g(4)=c\).
+  \item \(h:\{1,2,3\}\to\{a,b,c\}\),
+        \(h(1)=b,h(2)=c,h(3)=a\).
+  \item \(k:\{1,2,3\}\to\{a,b,c\}\),
+        \(k(1)=a,k(2)=a,k(3)=b\).
+\end{enumerate}
+\respuesta{5.7cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Cardinales y posibilidades]
+Sean \(A\) y \(B\) conjuntos finitos no vacíos.
+\begin{enumerate}[label=\alph*)]
+  \item Si \(|A|>|B|\), explica por qué no puede existir una aplicación
+        inyectiva \(A\to B\).
+  \item Si \(|A|<|B|\), explica por qué no puede existir una aplicación
+        sobreyectiva \(A\to B\).
+  \item Si \(|A|=|B|\), demuestra que una aplicación \(A\to B\) es inyectiva
+        si y solo si es sobreyectiva.
+  \item Aplica los resultados a conjuntos de cardinales \(5\) y \(3\).
+\end{enumerate}
+\respuesta{8.2cm}
+\end{ejercicio}
+
+\begin{ejercicio}[La función cuadrado]
+Clasifica cada aplicación como inyectiva, sobreyectiva o biyectiva:
+\[
+\begin{array}{ll}
+\text{a) } f:\mathbb R\to\mathbb R, & f(x)=x^2,\\
+\text{b) } g:\mathbb R\to[0,\infty), & g(x)=x^2,\\
+\text{c) } h:[0,\infty)\to[0,\infty), & h(x)=x^2,\\
+\text{d) } p:\mathbb Z\to\mathbb N, & p(n)=n^2.
+\end{array}
+\]
+Justifica cada respuesta mediante la definición o un contraejemplo.
+\respuesta{6.5cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Aplicaciones afines]
+Sean \(a,b\in\mathbb R\) y \(f:\mathbb R\to\mathbb R\),
+\(f(x)=ax+b\).
+\begin{enumerate}[label=\alph*)]
+  \item Clasifica \(f\) cuando \(a=0\).
+  \item Demuestra que \(f\) es biyectiva cuando \(a\neq0\).
+  \item Para \(a\neq0\), encuentra la fórmula de \(f^{-1}\).
+\end{enumerate}
+\respuesta{7.2cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Una aplicación cúbica]
+Sea \(f:\mathbb R\to\mathbb R\), \(f(x)=x^3-x\).
+\begin{enumerate}[label=\alph*)]
+  \item Demuestra que no es inyectiva encontrando dos elementos distintos con
+        la misma imagen.
+  \item Investiga si es sobreyectiva. Puedes usar que es continua y que
+        \(f(x)\to\pm\infty\) cuando \(x\to\pm\infty\).
+  \item ¿Es biyectiva?
+\end{enumerate}
+\respuesta{6.5cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Restringir dominio y codominio]
+Parte de \(f:\mathbb R\to\mathbb R\), \(f(x)=x^2\).
+\begin{enumerate}[label=\alph*)]
+  \item Elige un codominio para que la aplicación sea sobreyectiva.
+  \item Elige una restricción del dominio para que sea inyectiva.
+  \item Modifica dominio y codominio para obtener una biyección.
+  \item Propón dos elecciones diferentes que resuelvan el apartado anterior.
+\end{enumerate}
+\respuesta{7.2cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Diagnóstico de pruebas]
+Un estudiante quiere probar que \(f:\mathbb R\to\mathbb R\),
+\(f(x)=2x+1\), es sobreyectiva y escribe:
+\[
+  f(x_1)=f(x_2)\Rightarrow 2x_1+1=2x_2+1\Rightarrow x_1=x_2.
+\]
+\begin{enumerate}[label=\alph*)]
+  \item Explica qué propiedad ha demostrado realmente.
+  \item Presenta una demostración correcta de la sobreyectividad.
+\end{enumerate}
+\respuesta{6.5cm}
+\end{ejercicio}
+
+\newpage
+\section*{D. Composición e identidad}
+
+\begin{ejercicio}[Componer fórmulas]
+Sean \(f,g:\mathbb R\to\mathbb R\) definidas por
+\[
+ f(x)=2x-1,\qquad g(x)=x^2+3.
+\]
+Calcula y simplifica \(g\circ f\) y \(f\circ g\). Evalúa ambas composiciones
+en \(x=2\) y decide si son iguales como aplicaciones.
+\respuesta{6.0cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Composición finita]
+Sean
+\[
+ A=\{1,2,3\},\quad B=\{a,b,c\},\quad C=\{0,1\},
+\]
+y sean \(f:A\to B\), \(g:B\to C\) dadas por
+\[
+ f(1)=a,\ f(2)=c,\ f(3)=a,\qquad
+ g(a)=1,\ g(b)=0,\ g(c)=0.
+\]
+\begin{enumerate}[label=\alph*)]
+  \item Calcula \(g\circ f\) por extensión.
+  \item Determina su imagen y clasifícala.
+  \item ¿Tiene sentido \(f\circ g\)? Justifica.
+\end{enumerate}
+\respuesta{6.2cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Compatibilidad de dominios]
+Sean \(f:A\to B\), \(g:C\to D\).
+\begin{enumerate}[label=\alph*)]
+  \item ¿Qué condición garantiza que \(g\circ f\) esté definida sobre todo
+        \(A\)?
+  \item Si solo se sabe \(\operatorname{Im}(f)\subseteq C\), define con
+        precisión \(g\circ f\) y su codominio.
+  \item Construye un ejemplo en el que \(g\circ f\) exista, pero \(f\circ g\)
+        no tenga sentido.
+\end{enumerate}
+\respuesta{7.0cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Identidades]
+Sea \(f:A\to B\). Demuestra directamente que
+\[
+  f\circ\operatorname{id}_A=f,
+  \qquad
+  \operatorname{id}_B\circ f=f.
+\]
+Indica el dominio y el codominio de cada composición.
+\respuesta{5.7cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Asociatividad]
+Sean \(f:A\to B\), \(g:B\to C\) y \(h:C\to D\). Demuestra que
+\[
+  h\circ(g\circ f)=(h\circ g)\circ f.
+\]
+La demostración debe comparar ambas aplicaciones en un elemento arbitrario
+\(a\in A\).
+\respuesta{7.0cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Propiedades de una composición]
+Sean \(f:A\to B\) y \(g:B\to C\).
+\begin{enumerate}[label=\alph*)]
+  \item Demuestra que si \(f\) y \(g\) son inyectivas, entonces
+        \(g\circ f\) es inyectiva.
+  \item Demuestra que si \(f\) y \(g\) son sobreyectivas, entonces
+        \(g\circ f\) es sobreyectiva.
+  \item Deduce el resultado correspondiente para biyecciones.
+\end{enumerate}
+\respuesta{7.2cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Lo que se deduce de la composición]
+Sean \(f:A\to B\) y \(g:B\to C\).
+\begin{enumerate}[label=\alph*)]
+  \item Demuestra que si \(g\circ f\) es inyectiva, entonces \(f\) es
+        inyectiva.
+  \item Demuestra que si \(g\circ f\) es sobreyectiva, entonces \(g\) es
+        sobreyectiva.
+  \item Mediante contraejemplos, muestra que no se puede concluir en general
+        que \(g\) sea inyectiva ni que \(f\) sea sobreyectiva.
+\end{enumerate}
+\respuesta{8.0cm}
+\end{ejercicio}
+
+\section*{E. Aplicación inversa}
+
+\begin{ejercicio}[Inversa de una aplicación afín]
+Sea \(f:\mathbb R\to\mathbb R\), \(f(x)=3x-5\).
+\begin{enumerate}[label=\alph*)]
+  \item Demuestra que \(f\) es biyectiva.
+  \item Calcula \(f^{-1}\).
+  \item Comprueba ambas identidades de composición con las aplicaciones
+        identidad.
+\end{enumerate}
+\respuesta{7.0cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Invertir la función cuadrado]
+Considera \(f:[0,\infty)\to[0,\infty)\), \(f(x)=x^2\).
+\begin{enumerate}[label=\alph*)]
+  \item Demuestra que es biyectiva.
+  \item Determina su aplicación inversa.
+  \item Comprueba que \(f^{-1}(f(x))=x\) para \(x\geq0\).
+  \item Explica por qué la misma fórmula no define una inversa de
+        \(x\mapsto x^2\) con dominio \(\mathbb R\).
+\end{enumerate}
+\respuesta{7.5cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Inversa de una aplicación finita]
+Sea \(f:\{1,2,3,4\}\to\{a,b,c,d\}\) definida por
+\[
+ f(1)=c,\qquad f(2)=a,\qquad f(3)=d,\qquad f(4)=b.
+\]
+\begin{enumerate}[label=\alph*)]
+  \item Demuestra que \(f\) es biyectiva.
+  \item Escribe \(f^{-1}\) por extensión.
+  \item Calcula \(f^{-1}(\{a,c\})\) como imagen recíproca y explica el tipo de
+        objeto obtenido.
+\end{enumerate}
+\respuesta{6.3cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Dos significados de \(f^{-1}\)]
+Sea \(f:\mathbb R\to[0,\infty)\), \(f(x)=x^2\).
+\begin{enumerate}[label=\alph*)]
+  \item Calcula la imagen recíproca \(f^{-1}(\{4\})\).
+  \item Explica por qué no existe una aplicación inversa
+        \(f^{-1}:[0,\infty)\to\mathbb R\).
+  \item Restringe el dominio para obtener una aplicación inversa y calcula su
+        valor en \(4\).
+\end{enumerate}
+\respuesta{6.7cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Caracterización de la inversa]
+Sea \(f:A\to B\). Supón que existe \(g:B\to A\) tal que
+\[
+  g\circ f=\operatorname{id}_A,
+  \qquad
+  f\circ g=\operatorname{id}_B.
+\]
+\begin{enumerate}[label=\alph*)]
+  \item Demuestra que \(f\) es inyectiva.
+  \item Demuestra que \(f\) es sobreyectiva.
+  \item Concluye que \(f\) es biyectiva y que \(g=f^{-1}\).
+\end{enumerate}
+\respuesta{8.0cm}
+\end{ejercicio}
+
+\newpage
+\section*{F. Síntesis y problemas integradores}
+
+\begin{ejercicio}[Verdadero o falso]
+Decide si cada afirmación es verdadera para cualesquiera aplicaciones y
+conjuntos compatibles. Demuestra las verdaderas y refuta las falsas.
+\begin{enumerate}[label=\alph*)]
+  \item \(f^{-1}(B)=A\).
+  \item \(f(\varnothing)=\varnothing\).
+  \item \(f^{-1}(\varnothing)=\varnothing\).
+  \item \(f(A)=B\).
+  \item Si \(f\) es inyectiva, entonces
+        \(f^{-1}(f(S))=S\) para todo \(S\subseteq A\).
+  \item Si \(f\) es sobreyectiva, entonces
+        \(f(f^{-1}(T))=T\) para todo \(T\subseteq B\).
+\end{enumerate}
+\respuesta{8.5cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Determinar una aplicación]
+Sea \(f:\{1,2,3,4\}\to\{a,b,c\}\) una aplicación tal que
+\[
+ f^{-1}(\{a\})=\{1,4\},\qquad
+ f^{-1}(\{b\})=\{2\}.
+\]
+\begin{enumerate}[label=\alph*)]
+  \item Determina \(f(1),f(2),f(3),f(4)\).
+  \item Calcula \(\operatorname{Im}(f)\).
+  \item Clasifica \(f\).
+  \item Calcula \(f^{-1}(\{a,c\})\).
+\end{enumerate}
+\respuesta{6.5cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Construcción con condiciones]
+Construye, si es posible, una aplicación \(f:A\to B\) en cada caso. Si es
+imposible, justifícalo.
+\begin{enumerate}[label=\alph*)]
+  \item \(|A|=3\), \(|B|=5\), y \(f\) inyectiva pero no sobreyectiva.
+  \item \(|A|=5\), \(|B|=3\), y \(f\) sobreyectiva pero no inyectiva.
+  \item \(|A|=4\), \(|B|=4\), y \(f\) inyectiva pero no sobreyectiva.
+  \item \(|A|=4\), \(|B|=4\), y \(f\) biyectiva sin ser la identidad.
+\end{enumerate}
+\respuesta{7.0cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Problema final]
+Sean \(f:A\to B\) y \(g:B\to C\) aplicaciones biyectivas.
+\begin{enumerate}[label=\alph*)]
+  \item Demuestra que \(g\circ f\) es biyectiva.
+  \item Demuestra que
+        \[
+          (g\circ f)^{-1}=f^{-1}\circ g^{-1}.
+        \]
+  \item Explica por qué el orden de las inversas aparece invertido.
+\end{enumerate}
+\respuesta{8.0cm}
+\end{ejercicio}
+
+\end{document}

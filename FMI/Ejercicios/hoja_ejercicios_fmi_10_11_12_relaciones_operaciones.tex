@@ -1,0 +1,483 @@
+% !TEX program = lualatex
+% Hoja de ejercicios: FMI 10, FMI 11 y FMI 12
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[a4paper,margin=2.35cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{hyperref}
+
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+
+\definecolor{FdMBlue}{RGB}{20,55,100}
+\definecolor{FdMLightBlue}{RGB}{235,241,248}
+\definecolor{FdMGray}{RGB}{90,96,104}
+\definecolor{FdMGreen}{RGB}{25,100,60}
+
+\ifdefined\solucionesactivas
+  \newcommand{\titulopdf}{Ejercicios resueltos: relaciones y operaciones internas}
+\else
+  \newcommand{\titulopdf}{Ejercicios: relaciones y operaciones internas}
+\fi
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=FdMBlue,
+  urlcolor=FdMBlue,
+  pdftitle={\titulopdf},
+  pdfauthor={Fundamentos de las Matemáticas I}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Fundamentos de las Matemáticas I}
+\rhead{Relaciones y operaciones internas}
+\cfoot{\thepage\ de \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlist[enumerate]{leftmargin=2.4em,itemsep=0.35em,topsep=0.4em}
+\setlist[itemize]{leftmargin=2em,itemsep=0.2em,topsep=0.3em}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+
+\newcounter{ejercicio}
+\newenvironment{ejercicio}[1][]{%
+  \refstepcounter{ejercicio}%
+  \par\medskip\noindent
+  {\color{FdMBlue}\sffamily\bfseries Ejercicio \theejercicio%
+  \if\relax\detokenize{#1}\relax\else\ --- #1\fi.}\quad
+}{\par\medskip}
+
+\ifdefined\solucionesactivas
+  \newenvironment{solucion}{%
+    \par\smallskip
+    \begingroup
+    \setlength{\leftskip}{1em}%
+    \noindent{\color{FdMGreen}\sffamily\bfseries Solución.}\quad
+  }{%
+    \par\endgroup
+    \smallskip
+  }
+  \newcommand{\respuesta}[1]{%
+    \begin{solucion}
+      \csname solucion@\arabic{ejercicio}\endcsname
+    \end{solucion}
+  }
+\else
+  \newcommand{\respuesta}[1]{%
+    \par\vspace{#1}\noindent
+    \textcolor{FdMGray!45}{\rule{\linewidth}{0.3pt}}\par
+  }
+\fi
+
+\newcommand{\cajarecordatorio}[1]{%
+  \begin{center}
+    \colorbox{FdMLightBlue}{%
+      \begin{minipage}{0.91\linewidth}
+        \small #1
+      \end{minipage}}
+  \end{center}
+}
+
+\begin{document}
+
+\begin{center}
+  {\color{FdMBlue}\sffamily\bfseries\LARGE
+   \ifdefined\solucionesactivas
+     Hoja de ejercicios resueltos
+   \else
+     Hoja de ejercicios
+   \fi}\par
+  \vspace{0.2em}
+  {\sffamily\large FMI 10, FMI 11 y FMI 12: relaciones y operaciones internas}\par
+  \vspace{0.7em}
+  \rule{\linewidth}{0.6pt}
+\end{center}
+
+\ifdefined\solucionesactivas
+  \cajarecordatorio{
+    \textbf{Material para el profesorado.}
+    Se reproducen todos los enunciados de la hoja pública y se ofrece una
+    solución razonada para cada ejercicio. En algunos casos existen métodos
+    alternativos igualmente válidos.
+  }
+\else
+  \noindent
+  \begin{tabularx}{\linewidth}{@{}lX@{\hspace{1.5em}}lX@{}}
+    \textbf{Nombre y apellidos:} & \hrulefill &
+    \textbf{Fecha:} & \hrulefill
+  \end{tabularx}
+
+  \vspace{0.8em}
+  \noindent
+  En los ejercicios de demostración deben declararse las variables y las
+  hipótesis. Para refutar una propiedad universal basta proporcionar un
+  contraejemplo que identifique con claridad los elementos implicados.
+\fi
+
+\cajarecordatorio{
+  \textbf{Notación básica.}
+  Una relación binaria sobre \(A\) es un subconjunto \(R\subseteq A\times A\),
+  y \(aRb\) significa \((a,b)\in R\). Una operación interna en \(A\) es una
+  aplicación \(*:A\times A\to A\). Antes de estudiar sus propiedades hay que
+  comprobar que está definida para todo par y que el resultado permanece en
+  \(A\).
+}
+
+\section*{A. Relaciones binarias como conjuntos de pares}
+
+\begin{ejercicio}[Leer una relación finita]
+Sea \(A=\{1,2,3,4\}\) y
+\[
+ R=\{(1,1),(1,2),(2,3),(3,1),(3,3),(4,2)\}.
+\]
+\begin{enumerate}[label=\alph*)]
+  \item Decide cuáles son verdaderas: \(1R2\), \(2R1\), \(3R3\),
+        \(4R2\) y \(2R4\).
+  \item Determina todos los \(x\in A\) tales que \(1Rx\).
+  \item Determina todos los \(x\in A\) tales que \(xR1\).
+  \item Indica qué elementos están relacionados consigo mismos.
+\end{enumerate}
+\respuesta{3.4cm}
+\end{ejercicio}
+
+\begin{ejercicio}[De una regla a un conjunto de pares]
+En \(A=\{-2,-1,0,1,2\}\), define \(aRb\) si y solo si \(a+b\) es par.
+\begin{enumerate}[label=\alph*)]
+  \item Escribe \(R\) como subconjunto de \(A\times A\).
+  \item Determina los elementos relacionados con \(0\) y con \(1\).
+  \item Describe la relación mediante una frase que no utilice una suma.
+\end{enumerate}
+\respuesta{3.2cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Divisibilidad en un conjunto finito]
+Sea \(A=\{1,2,3,6\}\) y define \(aRb\) si y solo si \(a\mid b\).
+\begin{enumerate}[label=\alph*)]
+  \item Escribe todos los pares de \(R\).
+  \item Para cada \(a\in A\), indica con qué elementos está relacionado.
+  \item Encuentra dos elementos distintos que no estén relacionados en
+        ninguno de los dos sentidos.
+\end{enumerate}
+\respuesta{6.2cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Contar relaciones]
+Sea \(A\) un conjunto finito con \(|A|=n\).
+\begin{enumerate}[label=\alph*)]
+  \item Justifica que \(|A\times A|=n^2\).
+  \item Deduce que sobre \(A\) existen \(2^{n^2}\) relaciones binarias.
+  \item ¿Cuántas relaciones binarias hay sobre un conjunto de tres
+        elementos?
+  \item ¿Cuántas de ellas contienen todos los pares \((a,a)\)?
+\end{enumerate}
+\respuesta{6.0cm}
+\end{ejercicio}
+
+\newpage
+\section*{B. Propiedades de las relaciones}
+
+\begin{ejercicio}[Clasificación sobre tres elementos]
+En \(A=\{1,2,3\}\), analiza si cada relación es reflexiva, simétrica,
+antisimétrica y transitiva:
+\[
+\begin{aligned}
+ R_1&=\{(1,1),(2,2),(3,3)\},\\
+ R_2&=A\times A,\\
+ R_3&=\{(a,b)\in A\times A:a\leq b\},\\
+ R_4&=\{(1,2),(2,3),(1,3)\}.
+\end{aligned}
+\]
+Justifica cada respuesta con la definición o con un contraejemplo.
+\respuesta{7.0cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Propiedades de la divisibilidad]
+En \(\N^{\ast}=\{1,2,3,\ldots\}\), considera \(aRb\) si y solo si
+\(a\mid b\).
+\begin{enumerate}[label=\alph*)]
+  \item Demuestra que \(R\) es reflexiva.
+  \item Demuestra que \(R\) es antisimétrica y transitiva.
+  \item Prueba mediante un contraejemplo que no es simétrica.
+\end{enumerate}
+\respuesta{6.5cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Relaciones aritméticas]
+Para cada relación sobre \(\Z\), determina cuáles de las cuatro propiedades
+básicas satisface:
+\begin{enumerate}[label=\alph*)]
+  \item \(aRb\) si y solo si \(a-b\) es par.
+  \item \(aRb\) si y solo si \(a\neq b\).
+  \item \(aRb\) si y solo si \(ab\geq0\).
+  \item \(aRb\) si y solo si \(a\leq b\).
+\end{enumerate}
+En las respuestas negativas, proporciona un contraejemplo explícito.
+\respuesta{7.0cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Completar una relación]
+Sea \(A=\{1,2,3\}\) y \(R=\{(1,2),(2,3)\}\). Añade el menor número
+posible de pares para obtener, en cada apartado, una relación:
+\begin{enumerate}[label=\alph*)]
+  \item reflexiva;
+  \item simétrica;
+  \item reflexiva y simétrica;
+  \item transitiva.
+\end{enumerate}
+Las cuatro respuestas se consideran por separado.
+\respuesta{6.0cm}
+\end{ejercicio}
+
+\newpage
+\section*{C. Relaciones de equivalencia y clases}
+
+\begin{ejercicio}[Congruencia módulo tres]
+En \(\Z\), define \(a\sim b\) si y solo si \(3\mid(a-b)\).
+\begin{enumerate}[label=\alph*)]
+  \item Demuestra que \(\sim\) es una relación de equivalencia.
+  \item Describe las clases \([0]\), \([1]\) y \([2]\).
+  \item Calcula \([4]\), \([-1]\) y \([8]\), e identifica cuáles coinciden.
+  \item Explica por qué no aparecen clases distintas de las tres anteriores.
+\end{enumerate}
+\respuesta{7.0cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Mismo valor absoluto]
+En \(\Z\), define \(a\sim b\) si y solo si \(|a|=|b|\).
+\begin{enumerate}[label=\alph*)]
+  \item Demuestra que es una relación de equivalencia.
+  \item Determina \([0]\), \([1]\), \([-3]\) y, en general, \([n]\).
+  \item Describe el conjunto de todas las clases de equivalencia.
+\end{enumerate}
+\respuesta{6.5cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Equivalencia en un conjunto finito]
+Sea \(A=\{1,2,3,4,5\}\) y define \(a\sim b\) si \(a\) y \(b\) tienen la
+misma paridad.
+\begin{enumerate}[label=\alph*)]
+  \item Escribe la relación como subconjunto de \(A\times A\).
+  \item Comprueba las tres propiedades de una relación de equivalencia.
+  \item Calcula las cinco clases \([1],\ldots,[5]\).
+  \item Indica cuántas clases distintas existen y cuáles son.
+\end{enumerate}
+\respuesta{7.0cm}
+\end{ejercicio}
+
+\begin{ejercicio}[De una partición a una equivalencia]
+Sea
+\[
+ A=\{a,b,c,d,e,f\},
+ \qquad
+ \mathcal{P}=\bigl\{\{a,b\},\{c\},\{d,e,f\}\bigr\}.
+\]
+Se define \(x\sim y\) cuando \(x\) e \(y\) pertenecen al mismo bloque de
+\(\mathcal{P}\).
+\begin{enumerate}[label=\alph*)]
+  \item Escribe todos los pares de la relación.
+  \item Demuestra que \(\sim\) es una relación de equivalencia.
+  \item Calcula la clase de cada elemento y recupera la partición original.
+\end{enumerate}
+\respuesta{6.2cm}
+\end{ejercicio}
+
+\newpage
+\section*{D. Relaciones de orden}
+
+\begin{ejercicio}[Orden parcial y orden total]
+Decide si cada relación es un orden parcial y si es un orden total:
+\begin{enumerate}[label=\alph*)]
+  \item \(\leq\) sobre \(\Z\).
+  \item La divisibilidad sobre \(\N^{\ast}\).
+  \item La inclusión \(\subseteq\) sobre
+        \(\mathcal{P}(\{1,2,3\})\).
+  \item La igualdad sobre un conjunto \(A\) con al menos dos elementos.
+\end{enumerate}
+Justifica las propiedades y exhibe elementos no comparables cuando el orden
+no sea total.
+\respuesta{7.2cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Comparabilidad por divisibilidad]
+En \(A=\{1,2,3,6,12\}\), usa la divisibilidad como relación de orden.
+\begin{enumerate}[label=\alph*)]
+  \item Determina, para cada elemento, los elementos mayores que él según
+        este orden.
+  \item Encuentra todos los pares de elementos no comparables.
+  \item Decide si el orden es total.
+\end{enumerate}
+\respuesta{6.2cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Orden producto]
+En \(\Z^2\), define
+\[
+ (a,b)\preceq(c,d)
+ \quad\Longleftrightarrow\quad
+ a\leq c\text{ y }b\leq d.
+\]
+\begin{enumerate}[label=\alph*)]
+  \item Demuestra que \(\preceq\) es reflexiva, antisimétrica y transitiva.
+  \item Da dos pares de \(\Z^2\) que no sean comparables.
+  \item Concluye que se trata de un orden parcial que no es total.
+\end{enumerate}
+\respuesta{7.2cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Equivalencia y orden a la vez]
+Sea \(R\) una relación sobre \(A\) que es simultáneamente una relación de
+equivalencia y una relación de orden.
+\begin{enumerate}[label=\alph*)]
+  \item Usa la simetría y la antisimetría para demostrar que \(aRb\)
+        implica \(a=b\).
+  \item Usa la reflexividad para concluir que
+        \(R=\{(a,a):a\in A\}\).
+  \item Comprueba que la relación de igualdad satisface ambos tipos de
+        propiedades.
+\end{enumerate}
+\respuesta{6.5cm}
+\end{ejercicio}
+
+\newpage
+\section*{E. Operaciones internas}
+
+\begin{ejercicio}[¿Es una operación interna?]
+Decide si cada regla define una operación interna en el conjunto indicado:
+\begin{enumerate}[label=\alph*)]
+  \item la suma en \(\N\);
+  \item la resta en \(\N\);
+  \item la división en \(\Z\setminus\{0\}\);
+  \item el producto en \(\Q\setminus\{0\}\);
+  \item \(a*b=(a+b)/2\) en \(\Z\) y en \(\Q\).
+\end{enumerate}
+En los casos negativos, indica si falla la definición para algún par o la
+clausura en el conjunto.
+\respuesta{7.0cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Una operación dada por una tabla]
+En \(A=\{a,b,c\}\), considera
+\[
+\begin{array}{c|ccc}
+ *&a&b&c\\ \hline
+ a&a&b&c\\
+ b&b&c&a\\
+ c&c&a&b
+\end{array}
+\]
+\begin{enumerate}[label=\alph*)]
+  \item Explica por qué la tabla define una operación interna.
+  \item Determina si es conmutativa y encuentra el elemento neutro.
+  \item Encuentra el inverso de cada elemento.
+  \item Identifica \(a,b,c\) con \(0,1,2\) y relaciona la tabla con la suma
+        de restos módulo tres.
+\end{enumerate}
+\respuesta{4.8cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Proyección sobre la primera componente]
+En un conjunto \(A\) con al menos dos elementos, define \(x*y=x\).
+\begin{enumerate}[label=\alph*)]
+  \item Comprueba que es una operación interna y asociativa.
+  \item Demuestra que no es conmutativa.
+  \item Comprueba que todo elemento actúa como neutro por la derecha.
+  \item Explica por qué no existe un elemento neutro bilateral.
+\end{enumerate}
+\respuesta{7.0cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Una familia de operaciones]
+Fijado \(c\in\Z\), define en \(\Z\)
+\[
+ x*y=x+y+c.
+\]
+\begin{enumerate}[label=\alph*)]
+  \item Comprueba que la operación es interna, asociativa y conmutativa.
+  \item Determina el elemento neutro en función de \(c\).
+  \item Calcula el inverso de un elemento \(x\in\Z\).
+  \item Particulariza los resultados para \(c=1\) y \(c=-2\).
+\end{enumerate}
+\respuesta{6.5cm}
+\end{ejercicio}
+
+\newpage
+\section*{F. Propiedades algebraicas y síntesis}
+
+\begin{ejercicio}[La operación \(x*y=x+y+xy\)]
+En \(\mathbb{R}\), define \(x*y=x+y+xy\).
+\begin{enumerate}[label=\alph*)]
+  \item Demuestra que es interna, conmutativa y asociativa.
+  \item Encuentra su elemento neutro.
+  \item Para \(x\neq-1\), encuentra un elemento \(y\) tal que \(x*y=0\).
+  \item Explica por qué \(-1\) no tiene inverso para esta operación.
+\end{enumerate}
+\emph{Sugerencia:} observa que \(1+(x*y)=(1+x)(1+y)\).
+\respuesta{7.0cm}
+\end{ejercicio}
+
+\begin{ejercicio}[La operación máximo]
+En \(\Z\), define \(a*b=\max\{a,b\}\).
+\begin{enumerate}[label=\alph*)]
+  \item Comprueba que es interna, conmutativa y asociativa.
+  \item Demuestra que no tiene elemento neutro en \(\Z\).
+  \item Considera ahora la misma operación en
+        \(A_n=\{0,1,\ldots,n\}\). Encuentra su elemento neutro.
+  \item Determina qué elementos de \(A_n\) tienen inverso respecto de ese
+        neutro.
+\end{enumerate}
+\respuesta{6.3cm}
+\end{ejercicio}
+
+\newpage
+
+\begin{ejercicio}[Unicidad del neutro y del inverso]
+Sea \(*\) una operación interna en \(A\).
+\begin{enumerate}[label=\alph*)]
+  \item Supón que \(e\) y \(e'\) son elementos neutros. Demuestra que
+        \(e=e'\).
+  \item Supón además que \(*\) es asociativa y que \(a\in A\) tiene dos
+        inversos \(b\) y \(c\). Demuestra que \(b=c\).
+  \item Señala con precisión dónde utilizas la asociatividad en la segunda
+        demostración.
+\end{enumerate}
+\respuesta{7.5cm}
+\end{ejercicio}
+
+\begin{ejercicio}[Diagnóstico final]
+Decide si cada afirmación es verdadera o falsa. Demuestra las verdaderas y
+refuta las falsas.
+\begin{enumerate}[label=\alph*)]
+  \item Toda relación simétrica es reflexiva.
+  \item Una relación puede ser simétrica y antisimétrica simultáneamente.
+  \item Toda relación de equivalencia es un orden total.
+  \item Toda operación interna es asociativa.
+  \item Si una operación tiene elemento neutro, este es único.
+  \item Si una operación es conmutativa, todos sus elementos tienen inverso.
+  \item Una misma regla puede ser interna en un conjunto y no serlo en otro.
+\end{enumerate}
+\respuesta{7.0cm}
+\end{ejercicio}
+
+\end{document}
